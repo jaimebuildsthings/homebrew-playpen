@@ -28,29 +28,10 @@ brew upgrade --fetch-HEAD pen   # later, to update it
 works too: `brew install podman` if you have neither. See playpen's README for
 setting up its Podman machine.
 
-## Updating the formula after a release
+## Releases
 
-1. In playpen, set `version` in `Cargo.toml`, then tag and push the release:
-
-   ```sh
-   git tag -s v0.2.0 -m v0.2.0
-   git push origin v0.2.0
-   ```
-
-2. Get the checksum of GitHub's tarball for the tag:
-
-   ```sh
-   curl -sL https://github.com/jaimebuildsthings/playpen/archive/refs/tags/v0.2.0.tar.gz | shasum -a 256
-   ```
-
-3. In `Formula/pen.rb`, change the tag in `url` and put the checksum in
-   `sha256`. Check it, then commit and push:
-
-   ```sh
-   brew install --build-from-source jaimebuildsthings/playpen/pen
-   brew test pen
-   brew audit --strict --online jaimebuildsthings/playpen/pen
-   ```
-
-`brew bump-formula-pr --url <tarball url> jaimebuildsthings/playpen/pen` does
-step 3 for you as a pull request.
+Releases are automatic. When a pull request merges into playpen's `main` and
+its tests pass, playpen's release job picks the next version from the
+Conventional Commit titles, tags it, and commits the new tag and revision to
+`Formula/pen.rb` here. Don't edit the formula by hand; see
+`.github/scripts/release` in playpen.
