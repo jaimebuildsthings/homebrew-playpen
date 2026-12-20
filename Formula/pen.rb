@@ -1,8 +1,11 @@
+# This file is written by the release job of jaimebuildsthings/playpen from
+# .github/formula/pen.rb there. Change it there, not in the tap.
 class Pen < Formula
   desc "Run a coding agent in a locked-down container on a git repo"
   homepage "https://github.com/jaimebuildsthings/playpen"
-  url "https://github.com/jaimebuildsthings/playpen/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  url "https://github.com/jaimebuildsthings/playpen.git",
+      tag:      "v1.0.0",
+      revision: "cca836a12280ffa07fcbbca5dd149b99183c0d80"
   license "MIT"
   head "https://github.com/jaimebuildsthings/playpen.git", branch: "main"
 
@@ -27,6 +30,8 @@ class Pen < Formula
   end
 
   test do
+    # The release job checks that Cargo.toml declares the version of the tag.
+    assert_equal "pen #{version}\n", shell_output("#{bin}/pen --version")
     # --help reads providers.toml and lists the harnesses, so it checks that
     # pen finds its files in share/playpen.
     output = shell_output("#{bin}/pen --help")
