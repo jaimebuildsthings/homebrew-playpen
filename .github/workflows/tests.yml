@@ -1,0 +1,16 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - run: brew test-bot --only-tap-syntax
+      - run: brew install --build-from-source jaimebuildsthings/playpen/pen
+      - run: brew test jaimebuildsthings/playpen/pen
+      - run: brew audit --strict --online jaimebuildsthings/playpen/pen
