@@ -6,15 +6,13 @@ The Homebrew tap for [playpen](https://github.com/jaimebuildsthings/playpen):
 ## Install
 
 ```sh
-brew install jaimebuildsthings/playpen/pen
-```
-
-or, the same in two steps:
-
-```sh
 brew tap jaimebuildsthings/playpen
+brew trust --tap jaimebuildsthings/playpen
 brew install pen
 ```
+
+Homebrew loads formulae only from taps you trust, so `brew trust` comes
+before the install.
 
 `pen` is built from source, so Homebrew fetches Rust for the build. To build
 the latest `main` instead of the latest release:
