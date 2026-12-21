@@ -4,8 +4,8 @@ class Pen < Formula
   desc "Run a coding agent in a locked-down container on a git repo"
   homepage "https://github.com/jaimebuildsthings/playpen"
   url "https://github.com/jaimebuildsthings/playpen.git",
-      tag:      "v1.0.0",
-      revision: "cca836a12280ffa07fcbbca5dd149b99183c0d80"
+      tag:      "v1.1.0",
+      revision: "493ad14267729ac9fa48e2f6068e8322dd0b4d40"
   license "MIT"
   head "https://github.com/jaimebuildsthings/playpen.git", branch: "main"
 
