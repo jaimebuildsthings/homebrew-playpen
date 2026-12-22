@@ -14,8 +14,9 @@ brew install pen
 Homebrew loads formulae only from taps you trust, so `brew trust` comes
 before the install.
 
-`pen` is built from source, so Homebrew fetches Rust for the build. To build
-the latest `main` instead of the latest release:
+A release installs a prebuilt `pen` for Apple silicon or Intel, downloaded
+from playpen's GitHub release. To build the latest `main` from source instead,
+for which Homebrew fetches Rust:
 
 ```sh
 brew install --HEAD jaimebuildsthings/playpen/pen
@@ -30,6 +31,7 @@ setting up its Podman machine.
 
 Releases are automatic. When a pull request merges into playpen's `main` and
 its tests pass, playpen's release job picks the next version from the
-Conventional Commit titles, tags it, and commits the new tag and revision to
-`Formula/pen.rb` here. Don't edit the formula by hand; see
-`.github/scripts/release` in playpen.
+Conventional Commit titles, builds `pen` for both kinds of Mac, and publishes
+the release with those builds attached. Then it commits `Formula/pen.rb` here,
+naming the new release and the sha256 of each build. Don't edit the formula by
+hand; see `.github/scripts/release` in playpen.

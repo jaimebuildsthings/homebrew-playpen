@@ -5,12 +5,23 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
-    runs-on: macos-latest
+    # Both kinds of Mac, so that each of the formula's binaries is installed
+    # and tested.
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
     steps:
-      - uses: Homebrew/actions/setup-homebrew@main
+      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
       - run: brew test-bot --only-tap-syntax
-      - run: brew install --build-from-source jaimebuildsthings/playpen/pen
+      # The release binary, as a user gets it. --HEAD would build from source.
+      - run: brew install jaimebuildsthings/playpen/pen
       - run: brew test jaimebuildsthings/playpen/pen
       - run: brew audit --strict --online jaimebuildsthings/playpen/pen
