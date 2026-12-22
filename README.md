@@ -14,9 +14,9 @@ brew install pen
 Homebrew loads formulae only from taps you trust, so `brew trust` comes
 before the install.
 
-A release installs a prebuilt `pen` for Apple silicon or Intel, downloaded
-from playpen's GitHub release. To build the latest `main` from source instead,
-for which Homebrew fetches Rust:
+On Apple silicon a release installs a prebuilt `pen`, downloaded from
+playpen's GitHub release; Intel Macs build the release from source, for which
+Homebrew fetches Rust. To build the latest `main` from source instead:
 
 ```sh
 brew install --HEAD jaimebuildsthings/playpen/pen
