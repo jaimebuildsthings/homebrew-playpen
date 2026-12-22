@@ -20,8 +20,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
-      - run: brew test-bot --only-tap-syntax
+      # Style and audit don't depend on the Mac, and brew style stalls on Intel.
+      - if: matrix.runner == 'macos-26'
+        run: brew test-bot --only-tap-syntax
       # The release binary, as a user gets it. --HEAD would build from source.
       - run: brew install jaimebuildsthings/playpen/pen
       - run: brew test jaimebuildsthings/playpen/pen
-      - run: brew audit --strict --online jaimebuildsthings/playpen/pen
+      - if: matrix.runner == 'macos-26'
+        run: brew audit --strict --online jaimebuildsthings/playpen/pen
