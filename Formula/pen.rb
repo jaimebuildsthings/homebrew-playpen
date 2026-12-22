@@ -1,19 +1,46 @@
 # This file is written by the release job of jaimebuildsthings/playpen from
 # .github/formula/pen.rb there. Change it there, not in the tap.
+# release: v1.2.0 819d75595951a1f98a1251d99b2b237ed2e05ed2
 class Pen < Formula
   desc "Run a coding agent in a locked-down container on a git repo"
   homepage "https://github.com/jaimebuildsthings/playpen"
-  url "https://github.com/jaimebuildsthings/playpen.git",
-      tag:      "v1.1.0",
-      revision: "493ad14267729ac9fa48e2f6068e8322dd0b4d40"
   license "MIT"
-  head "https://github.com/jaimebuildsthings/playpen.git", branch: "main"
 
-  depends_on "rust" => :build
+  # Apple silicon installs a build of the tagged commit, which the release job
+  # attaches to the release before it writes this file. Intel builds that
+  # commit from source. The url goes in a stable block: brew style allows no
+  # url in a top-level on_arm.
+  stable do
+    on_arm do
+      url "https://github.com/jaimebuildsthings/playpen/releases/download/v1.2.0/pen-1.2.0-aarch64-apple-darwin.tar.gz"
+      sha256 "8c4cd290991abb63567edf6697f5343836f2ce512cc2482f0d00bef168e4e2fa"
+    end
+    on_intel do
+      url "https://github.com/jaimebuildsthings/playpen.git",
+          tag:      "v1.2.0",
+          revision: "819d75595951a1f98a1251d99b2b237ed2e05ed2"
+    end
+  end
+
+  head do
+    url "https://github.com/jaimebuildsthings/playpen.git", branch: "main"
+
+    depends_on "rust" => :build
+  end
+
   depends_on :macos
 
+  on_intel do
+    depends_on "rust" => :build
+  end
+
   def install
-    system "cargo", "install", *std_cargo_args
+    # On Apple silicon a release is a prebuilt binary.
+    if build.head? || Hardware::CPU.intel?
+      system "cargo", "install", *std_cargo_args
+    else
+      bin.install "pen"
+    end
     # pen finds these at <prefix>/share/playpen, next to its binary.
     (share/"playpen").install "providers.toml", "harnesses", "base", "gateway", "file-fence"
   end
